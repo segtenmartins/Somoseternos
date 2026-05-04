@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Eternidade no Coração — Argumento Abductivo Teísta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cor-destaque: #ffffff;
+    --cor-texto: #ffffff;
+    --cor-secundario: #bbbbbb;
+    --fundo: #0d0a04;
+    --fundo-card: rgba(255,255,255,0.05);
+    --borda: rgba(255,255,255,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--fundo);
+    color: var(--cor-texto);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* PROGRESS BAR */
+  #progressBar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: #ffffff;
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem 6rem;
+    position: relative;
+  }
+
+  .hero-symbol {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: flutuar 4s ease-in-out infinite;
+  }
+
+  @keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .hero-categoria {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cor-secundario);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    max-width: 900px;
+    text-shadow: 0 2px 40px rgba(255,255,255,0.08);
+  }
+
+  .hero-subtitulo {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--cor-secundario);
+    max-width: 700px;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-autor {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+    letter-spacing: 0.2em;
+    color: var(--cor-secundario);
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: seta 2.5s ease-in-out infinite;
+  }
+
+  @keyframes seta {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) scaleY(1); }
+    50% { opacity: 0.9; transform: translateX(-50%) scaleY(1.15); }
+  }
+
+  .scroll-arrow span {
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6));
+  }
+
+  .scroll-arrow svg {
+    width: 16px;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  #mainNav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(13,10,4,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borda);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #mainNav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.62rem, 1.2vw, 0.75rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cor-secundario);
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: 2px;
+    transition: all 0.25s ease;
+  }
+
+  .nav-btn:hover {
+    color: #fff;
+    border-color: var(--borda);
+  }
+
+  .nav-btn.active {
+    color: #fff;
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-titulo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .section-numero {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--cor-secundario);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-texto {
+    font-family: 'EB Garamond', serif;
+    color: var(--cor-secundario);
+    margin-top: 1.5rem;
+    line-height: 1.85;
+  }
+
+  /* DIVISOR */
+  .divisor {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    opacity: 0.35;
+  }
+
+  .divisor::before, .divisor::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .divisor-glifo {
+    font-size: 1rem;
+    color: #fff;
+    font-family: 'Cinzel', serif;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 2px solid rgba(255,255,255,0.6);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+
+  .quote-aspas {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    line-height: 0;
+    position: absolute;
+    top: 1.8rem;
+    left: -0.1rem;
+    color: rgba(255,255,255,0.12);
+    pointer-events: none;
+  }
+
+  .quote-texto {
+    font-style: italic;
+    color: var(--cor-texto);
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.8;
+  }
+
+  .quote-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--cor-secundario);
+    margin-top: 1rem;
+    text-transform: uppercase;
+  }
+
+  /* CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    border: 1px solid var(--borda);
+    background: var(--fundo-card);
+    padding: 1.5rem;
+    border-radius: 3px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.45);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card-icone {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .card-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: #fff;
+  }
+
+  .card-texto {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: var(--cor-secundario);
+    line-height: 1.7;
+  }
+
+  /* ACORDEÃO */
+  .acordeao {
+    margin-top: 2rem;
+  }
+
+  .acordeao-item {
+    border: 1px solid var(--borda);
+    margin-bottom: 0.75rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .acordeao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.78rem, 1.5vw, 0.9rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--fundo-card);
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .acordeao-header:hover { background: rgba(255,255,255,0.08); }
+
+  .acordeao-seta {
+    transition: transform 0.35s ease;
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
+
+  .acordeao-item.open .acordeao-seta { transform: rotate(180deg); }
+
+  .acordeao-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .acordeao-item.open .acordeao-body { max-height: 800px; }
+
+  .acordeao-conteudo {
+    padding: 1.2rem 1.4rem 1.5rem;
+    color: var(--cor-secundario);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.8;
+    border-top: 1px solid var(--borda);
+  }
+
+  /* PASSOS */
+  .lista-passos {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .passo-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .passo-item.visible { opacity: 1; transform: translateX(0); }
+
+  .passo-numero {
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: #fff;
+    margin-top: 0.15rem;
+  }
+
+  .passo-texto {
+    color: var(--cor-secundario);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.8;
+    flex: 1;
+  }
+
+  .passo-texto strong {
+    color: #fff;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* IMPLICAÇÕES */
+  .lista-implicacoes {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .impl-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .impl-ponto {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    margin-top: 0.55rem;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+  }
+
+  .impl-corpo { flex: 1; }
+
+  .impl-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .impl-texto {
+    color: var(--cor-secundario);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.8;
+  }
+
+  /* TAGS */
+  .tags-refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .tag-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cor-secundario);
+    border: 1px solid var(--borda);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .tag-ref:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
+
+  .tag-ref.flash {
+    background: rgba(255,255,255,0.18);
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .tooltip {
+    display: none;
+    position: fixed;
+    background: rgba(13,10,4,0.97);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: var(--cor-secundario);
+    font-family: 'EB Garamond', serif;
+    font-size: 0.88rem;
+    padding: 0.7rem 1rem;
+    max-width: 300px;
+    z-index: 9998;
+    pointer-events: none;
+    line-height: 1.5;
+    border-radius: 2px;
+  }
+
+  /* RODAPÉ */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid var(--borda);
+    margin-top: 3rem;
+  }
+
+  .footer-symbol {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.6;
+  }
+
+  .footer-autor {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cor-secundario);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-nota {
+    font-style: italic;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.95rem;
+  }
+
+  /* BACK TO TOP */
+  #backTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(13,10,4,0.9);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+  }
+
+  #backTop.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  #backTop:hover { transform: scale(1.1); border-color: #fff; }
+
+  /* UTILITÁRIOS */
+  .mt-2 { margin-top: 2rem; }
+  .mt-3 { margin-top: 3rem; }
+
+  .sub-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.82rem, 1.6vw, 0.95rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 2.5rem 0 1rem;
+    border-bottom: 1px solid var(--borda);
+    padding-bottom: 0.5rem;
+  }
+
+  p + p { margin-top: 1.1rem; }
+
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .section { padding: 3.5rem 1.25rem; }
+    .hero-titulo { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="hero-symbol">✦</span>
+  <div class="hero-categoria">Filosofia da Religião · Teologia · Apologética</div>
+  <h1 class="hero-titulo">A Eternidade no Coração Humano</h1>
+  <p class="hero-subtitulo"><em>Um argumento abductivo para a plausibilidade epistemológica da hipótese teísta</em></p>
+  <p class="hero-autor">Argumento Filosófico-Teológico</p>
+
+  <div class="scroll-arrow">
+    <span></span>
+    <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 1L5 5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <button class="nav-btn active" onclick="irPara('tese')">Tese</button>
+  <button class="nav-btn" onclick="irPara('terminologia')">1. Terminologia</button>
+  <button class="nav-btn" onclick="irPara('dados')">2. Dados</button>
+  <button class="nav-btn" onclick="irPara('estrutura')">3. Estrutura</button>
+  <button class="nav-btn" onclick="irPara('defesa')">4. Defesa</button>
+  <button class="nav-btn" onclick="irPara('exegese')">5. Exegese</button>
+  <button class="nav-btn" onclick="irPara('objecoes')">6. Objeções</button>
+  <button class="nav-btn" onclick="irPara('implicacoes')">7. Implicações</button>
+  <button class="nav-btn" onclick="irPara('bibliografia')">8. Bibliografia</button>
+  <button class="nav-btn" onclick="irPara('notas')">9. Notas</button>
+</nav>
+
+<!-- TESE -->
+<section class="section" id="tese" data-nav="0">
+  <div class="section-numero">Tese Central</div>
+  <h2 class="section-titulo">O Argumento Abductivo Teísta</h2>
+  <div class="quote-block">
+    <span class="quote-aspas">"</span>
+    <p class="quote-texto">A presença no coração humano de um anseio pela eternidade (Ecl. 3:11), somada à marca biológica orientada à preservação da vida (evitar dor, buscar prazer, prolongar a existência) e à persistência desse anseio mesmo após a intrusão de elementos corruptores (como doenças ou pandemias), constitui um conjunto de dados que a hipótese teísta explica de forma mais abrangente e coerente do que explicações puramente naturalistas.</p>
+    <div class="quote-ref">Eclesiastes 3:11 · Apocalipse 21–22</div>
+  </div>
+  <div class="section-texto">
+    <p>A hipótese teísta sustenta que um Criador pessoal e eterno imprimiu teleologia e "memória" de plenitude no ser humano; a Escritura (Apoc. 21–22) corrobora uma escatologia em que corpo, alma e espírito participam da restauração plena.</p>
+    <p>O argumento é abductivo — inferência à melhor explicação — e não pretende ser demonstrativo em sentido dedutivo.</p>
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- TERMINOLOGIA -->
+<section class="section" id="terminologia" data-nav="1">
+  <div class="section-numero">Seção 1</div>
+  <h2 class="section-titulo">Terminologia e Premissas Metodológicas</h2>
+  <div class="cards-grid mt-2">
+    <div class="card">
+      <span class="card-icone">∞</span>
+      <div class="card-titulo">Anseio pela Eternidade</div>
+      <p class="card-texto">Disposição cognitivo-afetiva que inclui busca de sentido último, desejo de continuidade pessoal e apreço por valores ou belezas que parecem transcender utilidade adaptativa imediata.</p>
+    </div>
+    <div class="card">
+      <span class="card-icone">⚙︎</span>
+      <div class="card-titulo">Marca Biológica</div>
+      <p class="card-texto">Disposições inerentes ao organismo humano (evitar dor, buscar prazer, homeostase, investimento em saúde) que indicam finalidades orientadas à conservação e continuidade do indivíduo.</p>
+    </div>
+    <div class="card">
+      <span class="card-icone">⚡</span>
+      <div class="card-titulo">Intrusão Corruptora</div>
+      <p class="card-texto">Evento ou condição (queda teológica; aqui exemplificada por vírus/doença) que altera a condição original de integridade, introduzindo finitude, dor e mortalidade.</p>
+    </div>
+    <div class="card">
+      <span class="card-icone">⊕</span>
+      <div class="card-titulo">Método</div>
+      <p class="card-texto">Inferência abductiva apoiada por convergência de evidências (fenomenológicas, biológicas, bíblico-teológicas) e avaliadas por critérios de poder explanatório, parcimônia e coerência interna.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- DADOS -->
+<section class="section" id="dados" data-nav="2">
+  <div class="section-numero">Seção 2</div>
+  <h2 class="section-titulo">Descrição dos Dados Explananda</h2>
+
+  <div class="sub-titulo">a) Dados Fenomenológicos e Antropológicos</div>
+  <div class="lista-passos">
+    <div class="passo-item">
+      <div class="passo-numero">1</div>
+      <p class="passo-texto">Universalidade cultural de práticas e narrativas orientadas ao transcendente e à continuação (rituais, arte, busca de imortalidade simbólica).</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">2</div>
+      <p class="passo-texto">Relatos individuais de anseio por transcendência e sentido último, incluindo experiências estéticas e religiosas.</p>
+    </div>
+  </div>
+
+  <div class="sub-titulo">b) Dados Comportamentais e Biológicos</div>
+  <div class="lista-passos">
+    <div class="passo-item">
+      <div class="passo-numero">3</div>
+      <p class="passo-texto">Investimento generalizado em práticas de saúde (exercício, dieta, medicina preventiva) e em tecnologias de prolongamento da vida; aversão à dor e comportamentos de autopreservação intensos.</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">4</div>
+      <p class="passo-texto">Recurso a curas, terapias e orações diante de enfermidades graves; resistência cultural à aceitação fatalista da morte.</p>
+    </div>
+  </div>
+
+  <div class="sub-titulo">c) Dados Teológicos/Escriturísticos Relevantes</div>
+  <div class="lista-passos">
+    <div class="passo-item">
+      <div class="passo-numero">5</div>
+      <p class="passo-texto"><strong>Eclesiastes 3:11</strong> — "Também pôs a eternidade no coração do homem..." (pressupõe uma impressão no humano que aponta para eternidade).</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">6</div>
+      <p class="passo-texto"><strong>Apocalipse 21–22</strong> — imagem escatológica de novo céu e nova terra, eliminação da morte e restauração integral (corpo, alma e espírito).</p>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- ESTRUTURA -->
+<section class="section" id="estrutura" data-nav="3">
+  <div class="section-numero">Seção 3</div>
+  <h2 class="section-titulo">Estrutura do Argumento</h2>
+  <div class="lista-passos mt-2">
+    <div class="passo-item">
+      <div class="passo-numero">P1</div>
+      <p class="passo-texto"><strong>Premissa 1:</strong> Temos um conjunto de dados fáticos (anseio pela eternidade; marca biológica pela preservação da vida; persistência desse anseio mesmo após corrupção).</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">P2</div>
+      <p class="passo-texto"><strong>Premissa 2:</strong> Cada conjunto explanandum requer uma explicação causal/teleológica adequada.</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">P3</div>
+      <p class="passo-texto"><strong>Premissa 3:</strong> As explicações naturalistas (biológicas, psicológicas, socioculturais) conseguem explicar aspectos proximais (mecanismos) mas deixam lacunas quanto ao conteúdo qualitativamente transcendente e à coerência teleológica plena dos dados.</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">P4</div>
+      <p class="passo-texto"><strong>Premissa 4:</strong> A hipótese teísta (um Criador pessoal e eterno que imprimiu teleologia e vocação à plenitude no ser humano) explica de modo unificante os dados: (i) origem do anseio; (ii) coerência entre disposições biológicas e vocação ontológica; (iii) razão da persistência da "memória" da plenitude apesar da corrupção.</p>
+    </div>
+    <div class="passo-item">
+      <div class="passo-numero">C</div>
+      <p class="passo-texto"><strong>Conclusão:</strong> Por inferência à melhor explicação, a hipótese teísta tem maior plausibilidade epistemológica para explicar os dados observados do que versões estritas do naturalismo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- DEFESA -->
+<section class="section" id="defesa" data-nav="4">
+  <div class="section-numero">Seção 4</div>
+  <h2 class="section-titulo">Defesa das Premissas e Avaliação das Alternativas</h2>
+
+  <div class="acordeao mt-2">
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>4.1 Avaliação do Naturalismo</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Explicações evolutivas:</strong> oferecem conta plausível de por que organismos evitam dor e buscam prazer (mecanismos de sobrevivência e reprodução). Contudo, tais explicações tratam de causas proximais e não fornecem, por si só, razão suficiente para que o anseio humano adquira conteúdo explícito por imortalidade pessoal ou por uma estética do transcendente que não se reduz a valor adaptativo.</p>
+          <br>
+          <p><strong>Psicologia evolucionista e antropologia cultural:</strong> mostram como mitos e esperanças podem emergir como subprodutos adaptativos (by-products) ou estratégias sociais. Mas a ubiquidade transcultural, a força experiencial e a persistência em contextos com baixa pressão seletiva para crenças religiosas induzem à reconsideração de se tais causas proximais esgotam a explicação.</p>
+          <br>
+          <p><strong>Limitação metodológica:</strong> o apelo ao naturalismo corre o risco de explicar retrospectivamente (ad hoc) ao reduzir todas as instâncias ao mesmo mecanismo sem explicitar por que disposições normativas profundas emergem uniformemente em domínios não adaptativos óbvios (ex.: arte contemplativa).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>4.2 Força Explanatória da Hipótese Teísta</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Unificação explanatória:</strong> a hipótese teísta conecta a origem do anseio (impressão do Criador), a função das disposições biológicas (orientadas à preservação como parte do desígnio) e a interpretação escatológica (restauração integral) de modo coerente.</p>
+          <br>
+          <p><strong>Parsimônia relativa:</strong> embora introduza uma entidade metafísica (Deus), a hipótese não multiplica causas ad hoc para cada aspecto do fenômeno; antes, fornece uma fonte única que explica múltiplos fatos heterogêneos.</p>
+          <br>
+          <p><strong>Previsões heurísticas:</strong> a teísta prevê que práticas religiosas e éticas que cuidam do corpo e da alma devam surgir como respostas racionais e afetivas ao desígnio; também prevê que a experiência religiosa possa dar satisfações parciais ao anseio, previsão empiricamente confirmada em muitos relatórios.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>4.3 Limites e Moderação Epistemológica</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p>A hipótese teísta não é infalivelmente demonstrada; ela é proposta como a melhor explicação disponível diante do conjunto de dados.</p>
+          <br>
+          <p>Deve ser integrada a um mosaico apologético: argumentos cosmológicos, teleológicos, morais e experiencial convergentes aumentam a credibilidade cumulativa da hipótese.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- EXEGESE -->
+<section class="section" id="exegese" data-nav="5">
+  <div class="section-numero">Seção 5</div>
+  <h2 class="section-titulo">Integração Exegética Sucinta</h2>
+
+  <div class="acordeao mt-2">
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>5.1 Eclesiastes 3:11</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Contexto:</strong> livro sapiencial reflexivo sobre tempo, vaidade e limitação humana. O versículo expressa que Deus "pôs a eternidade no coração do homem" — leitura tradicional interpreta isso como indicação de uma disposição humana para o transcendente e de limitação epistemológica.</p>
+          <br>
+          <p><strong>Comentários recomendados (em português):</strong> ver notas em traduções interlineares e comentários sapienciais que destacam a tensão entre intuição de eternidade e incapacidade de compreensão plena (ver bibliografia).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>5.2 Apocalipse 21–22</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Contexto:</strong> as visões apocalípticas de João culminam na imagem de nova criação, em que a cidade célere simboliza a morada de Deus com os homens e a eliminação da morte e do sofrimento.</p>
+          <br>
+          <p><strong>Interpretação corporal-escatológica:</strong> a linguagem de "novo céu e nova terra" e de eliminação da morte tem sido lida por tradições cristãs (católica, ortodoxa, protestante clássico) como promessa de restauração integral, não mera disjunção espiritualista.</p>
+          <br>
+          <p><strong>Comentários recomendados (em português):</strong> obras exegéticas que tratam do simbolismo apocalíptico e da continuidade corpórea na escatologia cristã (ver bibliografia).</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- OBJEÇÕES -->
+<section class="section" id="objecoes" data-nav="6">
+  <div class="section-numero">Seção 6</div>
+  <h2 class="section-titulo">Tratamento de Objeções Específicas</h2>
+
+  <div class="acordeao mt-2">
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>6.1 "Desejo não implica objeto"</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Resposta:</strong> Concorda-se; o argumento não afirma que todo desejo traz garantia ontológica do seu objeto. Afirma, contudo, que a presença consistente e estruturada do desejo é um dado explanandum que requer explicação; em termos abducentes, alguns desejos (por exemplo, perceptuais bem formadas) justificam inferir objetos correspondentes. A analogia científica é pertinente: inferimos causas não observáveis por seus efeitos consistentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>6.2 "Explicações evolutivas são suficientes"</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Resposta:</strong> Evolução fornece excelentes explicações para mecanismos; ainda assim, há espaço para explicações complementares quando os mecanismos não explicam o porquê teleológico normativo do conteúdo do ansiar. A distinção entre causas proximais e finais é central aqui.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>6.3 "Apocalipse é simbólico, não literal"</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Resposta:</strong> Mesmo se grande parte do livro for simbólica, a consistência temática das Escrituras sobre a restauração integral (cf. Rom. 8:19–23; 1 Cor. 15) suporta uma leitura teológica segundo a qual a esperança cristã envolve restauração corporal, não mera sobrevivência desincorporada.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acordeao-item">
+      <div class="acordeao-header" onclick="toggleAcordeao(this)">
+        <span>6.4 "Postular Deus é explicação ad hoc"</span>
+        <span class="acordeao-seta">▼</span>
+      </div>
+      <div class="acordeao-body">
+        <div class="acordeao-conteudo">
+          <p><strong>Resposta:</strong> Postular Deus é uma hipótese explanatória que, embora ontologicamente rica, unifica múltiplos fatos heterogêneos sem multiplicar causas específicas por fenômeno. Sua aceitabilidade depende de critérios epistemológicos (simplicidade, coerência, fecundidade).</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- IMPLICAÇÕES -->
+<section class="section" id="implicacoes" data-nav="7">
+  <div class="section-numero">Seção 7</div>
+  <h2 class="section-titulo">Aplicações e Implicações Teológicas-Pastorais</h2>
+  <div class="lista-implicacoes mt-2">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Ética da Saúde</div>
+        <p class="impl-texto">Ver a preservação do corpo como coerente com a vocação criacional; o cuidado médico e a busca por cura tornam-se respostas legítimas ao desígnio.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Esperança Escatológica</div>
+        <p class="impl-texto">Apocalipse 21–22 fundamenta teologicamente uma esperança que integra corpo e espírito, oferecendo consolo frente a pandemias e à perda.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Discurso Apologético</div>
+        <p class="impl-texto">Apresentar o argumento com modéstia epistemológica e ênfase na convergência de evidências (não numa prova isolada).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- BIBLIOGRAFIA -->
+<section class="section" id="bibliografia" data-nav="8">
+  <div class="section-numero">Seção 8</div>
+  <h2 class="section-titulo">Bibliografia Comentada (em português)</h2>
+
+  <p class="section-texto"><em>Observação: priorizei obras em português (traduções e autores lusófonos) que abordam filosofia da religião, teologia sistemática, exegese de Eclesiastes e Apocalipse, e relação entre evolução e religião.</em></p>
+
+  <div class="sub-titulo">Filosofia da Religião e Apologética</div>
+  <div class="lista-implicacoes">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Alvin Plantinga</div>
+        <p class="impl-texto">"Deus e outras falácias" (tradução para o português disponível em algumas edições brasileiras) — útil para epistemologia religiosa e a noção de crença "properly basic" (Plantinga discute memória de Deus e sensibilidade religiosa). (Consultar traduções disponíveis em editoras brasileiras.)</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">William Lane Craig</div>
+        <p class="impl-texto">"Razões para crer" (disponível em português) — apresenta argumentos cosmológicos e teleológicos que complementam a inferência abductiva aqui defendida.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-titulo">Teologia Sistemática e Antropologia Teológica</div>
+  <div class="lista-implicacoes">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">J. I. Packer</div>
+        <p class="impl-texto">"Conhecer a Deus" (tradução pt/BR) — capítulos sobre a natureza de Deus e a relação com a criação são úteis para fundamentar a hipótese teísta.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Wolfhart Pannenberg</div>
+        <p class="impl-texto">"Teologia Sistemática" (alguns volumes traduzidos) — discussões sobre escatologia e a ressurreição corporal.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-titulo">Exegese de Eclesiastes e Sapienciais</div>
+  <div class="lista-implicacoes">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Comentários Bíblicos em Português</div>
+        <p class="impl-texto">Por exemplo, série "Comentário Bíblico Latino-Americano" — tratar Eclesiastes em contexto sapiencial; enfocar Ecl. 3:11 e a tensão entre intuição escatológica e limitação humana.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Traduções Críticas</div>
+        <p class="impl-texto">Traduções críticas da Bíblia em português com notas: Almeida Revista e Atualizada (ARA), Nova Versão Internacional (NVI) e comentários complementares em edições portuguesas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-titulo">Exegese de Apocalipse e Escatologia</div>
+  <div class="lista-implicacoes">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">G. K. Beale</div>
+        <p class="impl-texto">"The Book of Revelation: A Commentary" (principal em inglês, mas existem resumos e traduções em português e materiais didáticos em teologia) — leitura cuidadosa sobre simbolismo e corporificação escatológica; buscar edições ou resenhas em português.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Comentários sobre Apocalipse</div>
+        <p class="impl-texto">Comentários em português sobre Apocalipse na coleção "Comentário Bíblico" (editoras evangélicas/semanais) que tratam Apoc. 21–22 em perspectiva redentora e corpórea.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-titulo">Religião e Evolução / Antropologia Filosófica</div>
+  <div class="lista-implicacoes">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">John H. Walton</div>
+        <p class="impl-texto">"A Nova Perspectiva no Pentateuco" (algumas obras traduzidas) — oferece contexto sobre leitura teológica da criação; útil para discutir criação e queda.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Artigos e Capítulos em Obras Coletivas</div>
+        <p class="impl-texto">Artigos e capítulos em obras coletivas em português que tratam de religião e ciência, publicados por universidades católicas, protestantes e centros de diálogo ciência-religião no Brasil e Portugal (procurar em periódicos como Teologia & Cultura, Revista Brasileira de História das Religiões).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-titulo">Textos Introdutórios e Acessíveis em Português</div>
+  <div class="lista-implicacoes">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">C. S. Lewis</div>
+        <p class="impl-texto">"Cristianismo Puro e Simples" — útil para construção retórica e apelo ao sentido moral e às ansiedades existenciais humanas (muitos trechos relevantes para o discurso apologético).</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Hans Küng</div>
+        <p class="impl-texto">"Teoria da Religião" (obras traduzidas) — para compreender estrutura geral das religiões e das esperanças transcendentais.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-titulo">Tags de Referências Bíblicas</div>
+  <div class="tags-refs">
+    <span class="tag-ref" onclick="flashTag(this)" data-tooltip="Eclesiastes 3:11 — 'Também pôs a eternidade no coração do homem...' Tensão entre intuição escatológica e limitação humana.">Ecl. 3:11</span>
+    <span class="tag-ref" onclick="flashTag(this)" data-tooltip="Apocalipse 21–22 — Nova criação, eliminação da morte, restauração integral de corpo, alma e espírito.">Apoc. 21–22</span>
+    <span class="tag-ref" onclick="flashTag(this)" data-tooltip="Romanos 8:19–23 — A criação geme aguardando a revelação dos filhos de Deus; esperança da restauração integral.">Rom. 8:19–23</span>
+    <span class="tag-ref" onclick="flashTag(this)" data-tooltip="1 Coríntios 15 — Capítulo da ressurreição; fundamento bíblico da restauração corporal na escatologia cristã.">1 Cor. 15</span>
+  </div>
+</section>
+
+<div class="divisor"><span class="divisor-glifo">✦</span></div>
+
+<!-- NOTAS -->
+<section class="section" id="notas" data-nav="9">
+  <div class="section-numero">Seção 9</div>
+  <h2 class="section-titulo">Notas Finais e Recomendações de Pesquisa</h2>
+  <div class="lista-implicacoes mt-2">
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Psicologia da Religião</div>
+        <p class="impl-texto">Recomendo coleta adicional de estudos empíricos em psicologia da religião (artigos traduzidos ou em português) que investiguem prevalência transcultural de crenças escatológicas e experiências de senso do numinoso.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Filosofia da Biologia</div>
+        <p class="impl-texto">Para fundamentar a ligação entre disposições biológicas e teleologia criacional, consultar literatura em filosofia da biologia traduzida (textos que tratam de funções e finalidades) e estudos sobre psicologia evolucionista em português.</p>
+      </div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-ponto"></div>
+      <div class="impl-corpo">
+        <div class="impl-titulo">Apresentação Académica</div>
+        <p class="impl-texto">Ao apresentar o argumento em contexto académico, explicite a natureza abductiva do raciocínio, documente as lacunas das teorias concorrentes com referências empíricas e exegéticas, e articule como a hipótese teísta se integra ao corpus teológico (Eclesiastes e Apocalipse).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <span class="footer-symbol">✦</span>
+  <div class="footer-autor">Argumento Filosófico-Teológico</div>
+  <p class="footer-nota"><em>Inferência abductiva — inferência à melhor explicação — apoiada por convergência de evidências fenomenológicas, biológicas e bíblico-teológicas.</em></p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">↑</button>
+
+<!-- TOOLTIP -->
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+  // PROGRESS BAR
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? (scrollTop / docH) * 100 : 0;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    // BACK TO TOP
+    const bt = document.getElementById('backTop');
+    if (scrollTop > 400) bt.classList.add('visible');
+    else bt.classList.remove('visible');
+  });
+
+  // NAVEGAÇÃO — NUNCA usar "scrollTo" como nome de função
+  function irPara(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = document.getElementById('mainNav').offsetHeight;
+    const top = el.getBoundingClientRect().top + window.scrollY - navH - 16;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // INTERSECTION OBSERVER — seções
+  const sections = document.querySelectorAll('.section');
+  const navBtns = document.querySelectorAll('.nav-btn');
+
+  const obsSection = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = entry.target.getAttribute('data-nav');
+        if (idx !== null) {
+          navBtns.forEach(b => b.classList.remove('active'));
+          if (navBtns[parseInt(idx)]) navBtns[parseInt(idx)].classList.add('active');
+        }
+      }
+    });
+  }, { threshold: 0.08 });
+
+  sections.forEach(s => obsSection.observe(s));
+
+  // INTERSECTION OBSERVER — itens de lista sequenciais
+  const passos = document.querySelectorAll('.passo-item');
+  const obsPasso = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(passos).indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (idx % 6) * 120);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  passos.forEach(p => obsPasso.observe(p));
+
+  // ACORDEÃO
+  function toggleAcordeao(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // FLASH TAG + TOOLTIP
+  const tooltip = document.getElementById('tooltip');
+
+  document.querySelectorAll('.tag-ref').forEach(tag => {
+    tag.addEventListener('mouseenter', (e) => {
+      tooltip.textContent = tag.getAttribute('data-tooltip');
+      tooltip.style.display = 'block';
+      posicionarTooltip(e);
+    });
+    tag.addEventListener('mousemove', posicionarTooltip);
+    tag.addEventListener('mouseleave', () => {
+      tooltip.style.display = 'none';
+    });
+  });
+
+  function posicionarTooltip(e) {
+    const t = tooltip;
+    const margin = 12;
+    let x = e.clientX + margin;
+    let y = e.clientY + margin;
+    const tw = t.offsetWidth || 300;
+    const th = t.offsetHeight || 80;
+    if (x + tw > window.innerWidth - 8) x = e.clientX - tw - margin;
+    if (y + th > window.innerHeight - 8) y = e.clientY - th - margin;
+    t.style.left = x + 'px';
+    t.style.top = y + 'px';
+  }
+
+  function flashTag(el) {
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 400);
+  }
+</script>
+</body>
+</html>
